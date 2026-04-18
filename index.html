@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日资讯速览 · 2026.04.18</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    /* ===== 顶部 Banner ===== */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: #fff;
+      padding: 36px 20px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(229,57,53,.15) 0%, transparent 60%),
+                  radial-gradient(circle at 20% 80%, rgba(30,136,229,.15) 0%, transparent 60%);
+    }
+    .hero-date { font-size: 12px; opacity: .6; letter-spacing: 2px; margin-bottom: 8px; }
+    .hero h1  { font-size: 26px; font-weight: 700; letter-spacing: 1px; position: relative; }
+    .hero p   { font-size: 13px; opacity: .65; margin-top: 6px; position: relative; }
+
+    /* ===== 容器 ===== */
+    .container { max-width: 680px; margin: 0 auto; padding: 18px 14px 40px; }
+
+    /* ===== 板块标题 ===== */
+    .section-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 700; color: #222;
+      margin: 22px 0 12px;
+    }
+    .section-title .icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .icon-oil  { background: #fef3c7; }
+    .icon-exam { background: #dbeafe; }
+    .icon-spec { background: #fce7f3; }
+
+    /* ===== 卡片 ===== */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+
+    /* ===== 行情主卡 ===== */
+    .price-hero {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding-bottom: 14px; border-bottom: 1px solid #f0f0f0; margin-bottom: 14px;
+    }
+    .price-main .label { font-size: 12px; color: #888; }
+    .price-main .value { font-size: 38px; font-weight: 800; color: #1e293b; line-height: 1.1; }
+    .price-main .unit  { font-size: 13px; color: #888; }
+    .price-change {
+      text-align: right;
+      background: #fef2f2; border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .price-change .change-val { font-size: 20px; font-weight: 700; color: #ef4444; }
+    .price-change .change-pct { font-size: 13px; color: #ef4444; }
+
+    .price-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .price-item { text-align: center; }
+    .price-item .p-label { font-size: 11px; color: #aaa; margin-bottom: 3px; }
+    .price-item .p-val   { font-size: 15px; font-weight: 600; color: #334155; }
+
+    /* ===== 趋势标签 ===== */
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tag {
+      font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 500;
+    }
+    .tag-red   { background:#fef2f2; color:#ef4444; }
+    .tag-amber { background:#fffbeb; color:#d97706; }
+    .tag-blue  { background:#eff6ff; color:#3b82f6; }
+    .tag-green { background:#f0fdf4; color:#16a34a; }
+
+    /* ===== 趋势分析文字 ===== */
+    .analysis-list { list-style: none; }
+    .analysis-list li {
+      padding: 9px 0; border-bottom: 1px solid #f5f5f5;
+      font-size: 14px; line-height: 1.7; color: #444;
+      display: flex; gap: 8px;
+    }
+    .analysis-list li:last-child { border-bottom: none; }
+    .analysis-list .num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #e0e7ff; color: #4f46e5;
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* ===== 表格 ===== */
+    .info-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .info-table th {
+      background: #f8fafc; padding: 9px 10px; text-align: left;
+      color: #888; font-size: 12px; font-weight: 600; border-bottom: 1px solid #eee;
+    }
+    .info-table td { padding: 9px 10px; border-bottom: 1px solid #f5f5f5; color: #333; }
+    .info-table tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 20px;
+      font-size: 11px; font-weight: 600;
+    }
+    .badge-blue { background:#dbeafe; color:#1d4ed8; }
+    .badge-green{ background:#dcfce7; color:#15803d; }
+    .badge-red  { background:#fef2f2; color:#dc2626; }
+    .badge-amber{ background:#fef9c3; color:#ca8a04; }
+
+    /* ===== 分数线卡 ===== */
+    .score-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px;
+    }
+    .score-row:last-child { border-bottom: none; }
+    .school-name { font-weight: 600; color: #1e293b; }
+    .school-score { font-size: 16px; font-weight: 700; color: #e11d48; }
+    .score-bar {
+      height: 5px; background: #fee2e2; border-radius: 3px; margin-top: 4px;
+      width: 100%;
+    }
+    .score-bar-fill { height: 100%; background: #ef4444; border-radius: 3px; }
+
+    /* ===== 特长生政策 ===== */
+    .policy-item {
+      display: flex; gap: 12px; padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .policy-item:last-child { border-bottom: none; }
+    .policy-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .policy-title { font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 3px; }
+    .policy-desc  { font-size: 12px; color: #6b7280; line-height: 1.6; }
+    .policy-old   { text-decoration: line-through; color: #ccc; }
+
+    /* ===== 门槛卡 ===== */
+    .threshold-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .threshold-item {
+      text-align: center; background: #f8fafc; border-radius: 10px; padding: 12px 8px;
+    }
+    .threshold-item .t-type  { font-size: 11px; color: #888; margin-bottom: 4px; }
+    .threshold-item .t-score { font-size: 20px; font-weight: 800; color: #1e293b; }
+    .threshold-item .t-pct   { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+    /* ===== 免责 ===== */
+    .disclaimer {
+      text-align: center; font-size: 11px; color: #aaa;
+      padding: 16px 0 4px;
+    }
+
+    /* ===== 浮动 FAB ===== */
+    .fab {
+      position: fixed; bottom: 24px; right: 20px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(102,126,234,.5);
+      cursor: pointer; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Banner -->
+<div class="hero">
+  <div class="hero-date">2026 · 04 · 18 SAT</div>
+  <h1>📋 今日资讯速览</h1>
+  <p>原油行情 &nbsp;|&nbsp; 南京中考 &nbsp;|&nbsp; 特长生政策</p>
+</div>
+
+<div class="container">
+
+  <!-- ===== 第一板块：原油行情 ===== -->
+  <div class="section-title">
+    <div class="icon icon-oil">🛢️</div>
+    WTI 原油最新行情
+  </div>
+
+  <div class="card">
+    <div class="price-hero">
+      <div class="price-main">
+        <div class="label">WTI 原油期货 · NYMEX</div>
+        <div class="value">84.00 <span class="unit">USD/桶</span></div>
+      </div>
+      <div class="price-change">
+        <div class="change-val">▼ 7.17</div>
+        <div class="change-pct">-7.86%</div>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-item">
+        <div class="p-label">今日开盘</div>
+        <div class="p-val">$89.72</div>
+      </div>
+      <div class="price-item">
+        <div class="p-label">日内最高</div>
+        <div class="p-val">$90.34</div>
+      </div>
+      <div class="price-item">
+        <div class="p-label">日内最低</div>
+        <div class="p-val">$78.97</div>
+      </div>
+      <div class="price-item">
+        <div class="p-label">52周最高</div>
+        <div class="p-val">$119.48</div>
+      </div>
+      <div class="price-item">
+        <div class="p-label">52周最低</div>
+        <div class="p-val">$54.98</div>
+      </div>
+      <div class="price-item">
+        <div class="p-label">持仓量</div>
+        <div class="p-val">324,334</div>
+      </div>
+    </div>
+    <div class="tag-row">
+      <span class="tag tag-red">单日暴跌7.86%</span>
+      <span class="tag tag-amber">OPEC+增产压制</span>
+      <span class="tag tag-blue">贸易战需求疲软</span>
+      <span class="tag tag-green">地缘风险双面</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:#1e293b">📉 近期趋势分析</div>
+    <ul class="analysis-list">
+      <li><div class="num">1</div><div>OPEC+ 宣布加速增产，供应端压力显著加大，构成价格主要压制因素。</div></li>
+      <li><div class="num">2</div><div>中美贸易战持续升温，全球经济放缓预期压制原油需求，投资者风险情绪偏弱。</div></li>
+      <li><div class="num">3</div><div>伊朗冲突冲击石油市场，陶氏化学、埃克森美孚上调下游产品价格，短期供应中断风险犹存。</div></li>
+      <li><div class="num">4</div><div>中期展望：若 OPEC+ 维持增产叠加需求疲软，目标或测试 $75~$80 区间；若地缘升级，短期可反弹至 $90+ 。</div></li>
+    </ul>
+  </div>
+
+  <!-- ===== 第二板块：南京中考时间 ===== -->
+  <div class="section-title">
+    <div class="icon icon-exam">📅</div>
+    2026 南京中考时间安排
+  </div>
+
+  <div class="card">
+    <table class="info-table">
+      <thead>
+        <tr><th>节点</th><th>预计时间</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>特长生报名</td><td>5月上旬</td><td><span class="badge badge-blue">官方平台统一报名</span></td></tr>
+        <tr><td>特长生加试</td><td>5月下旬</td><td><span class="badge badge-blue">现场专业测试</span></td></tr>
+        <tr><td>文化考试</td><td><b>6月下旬</b>（周末）</td><td><span class="badge badge-red">核心考试</span></td></tr>
+        <tr><td>成绩公布</td><td>6月底—7月初</td><td><span class="badge badge-green">查分</span></td></tr>
+        <tr><td>志愿填报</td><td>7月初</td><td><span class="badge badge-amber">填报窗口短暂</span></td></tr>
+        <tr><td>录取结果</td><td>7月中旬</td><td><span class="badge badge-green">陆续放榜</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px;font-size:12px;color:#aaa">⚠️ 以上为预估时间，2026年官方确认时间请以南京市教育局正式通知为准</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#1e293b">📊 满分700分 · 科目构成</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+      <div style="background:#f0f9ff;border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:11px;color:#0284c7">语文 / 数学 / 英语</div>
+        <div style="font-size:22px;font-weight:800;color:#0369a1">各120分</div>
+      </div>
+      <div style="background:#fdf4ff;border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:11px;color:#9333ea">物理</div>
+        <div style="font-size:22px;font-weight:800;color:#7e22ce">100分</div>
+      </div>
+      <div style="background:#fff7ed;border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:11px;color:#ea580c">化学</div>
+        <div style="font-size:22px;font-weight:800;color:#c2410c">80分</div>
+      </div>
+      <div style="background:#f0fdf4;border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:11px;color:#16a34a">道法+历史+体育</div>
+        <div style="font-size:22px;font-weight:800;color:#15803d">60+60+40</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第三板块：文化课趋势 ===== -->
+  <div class="section-title">
+    <div class="icon icon-exam">📈</div>
+    文化课竞争趋势
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#1e293b">2025年六大名校建议线（参考）</div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">南师附中</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:97%"></div></div>
+      </div>
+      <div class="school-score">642+</div>
+    </div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">二十九中（龙江）</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:95%;background:#f97316"></div></div>
+      </div>
+      <div class="school-score" style="color:#f97316">635+</div>
+    </div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">金陵中学（新街口）</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:94%;background:#eab308"></div></div>
+      </div>
+      <div class="school-score" style="color:#ca8a04">639+</div>
+    </div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">南京一中（南校区）</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:93%;background:#22c55e"></div></div>
+      </div>
+      <div class="school-score" style="color:#16a34a">631+</div>
+    </div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">中华中学（兴隆）</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:92%;background:#06b6d4"></div></div>
+      </div>
+      <div class="school-score" style="color:#0891b2">626+</div>
+    </div>
+    <div class="score-row">
+      <div>
+        <div class="school-name">十三中（台城）</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:90%;background:#8b5cf6"></div></div>
+      </div>
+      <div class="school-score" style="color:#7c3aed">622+</div>
+    </div>
+    <p style="font-size:11px;color:#aaa;margin-top:10px">数据来源：各校招生简章及往年成绩统计，2026年以官方公布为准</p>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:#1e293b">趋势研判</div>
+    <ul class="analysis-list">
+      <li><div class="num">1</div><div>双校区扩招后部分学校分数线略有松动，但核心主校区竞争依然激烈。</div></li>
+      <li><div class="num">2</div><div>620-650分高度密集，每1分差距可拉开数百至数千名位次，高效备考尤为关键。</div></li>
+      <li><div class="num">3</div><div>2026年整体分数线预计小幅波动为主，不会出现大幅跳水或暴涨。</div></li>
+    </ul>
+  </div>
+
+  <!-- ===== 第四板块：特长生政策 ===== -->
+  <div class="section-title">
+    <div class="icon icon-spec">🎨</div>
+    2026 特长生招生政策大变
+  </div>
+
+  <div class="card" style="border-left:4px solid #f43f5e">
+    <div style="font-size:13px;font-weight:700;color:#f43f5e;margin-bottom:6px">⚡ 教育部「阳光招生」专项行动落地南京</div>
+    <div style="font-size:13px;color:#555;line-height:1.7">5大核心操作被全面叫停，特长生"走后门"时代正式终结</div>
+  </div>
+
+  <div class="card">
+    <div class="policy-item">
+      <div class="policy-icon" style="background:#fef2f2">🚫</div>
+      <div>
+        <div class="policy-title">私下摸底路子被封死</div>
+        <div class="policy-desc"><span class="policy-old">学校自行提前登记优质生源</span><br/>→ 统一走南京市招考院官方平台，提前圈人叫停</div>
+      </div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon" style="background:#fef9c3">📋</div>
+      <div>
+        <div class="policy-title">提前签约合同全部失效</div>
+        <div class="policy-desc"><span class="policy-old">预录取协议 / 保底承诺有效</span><br/>→ 专业加试成绩仅代表有资格，不等于录取</div>
+      </div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon" style="background:#f0fdf4">⚖️</div>
+      <div>
+        <div class="policy-title">录取双算：专业分 + 中考分</div>
+        <div class="policy-desc"><span class="policy-old">只看专业课成绩即可录取</span><br/>→ 两项综合排名，中考分同样是硬通货</div>
+      </div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon" style="background:#eff6ff">🏫</div>
+      <div>
+        <div class="policy-title">取消特长生单独编班</div>
+        <div class="policy-desc"><span class="policy-old">特长生进重点班/实验班</span><br/>→ 与普通考生统一分班，教育公平优先</div>
+      </div>
+    </div>
+    <div class="policy-item">
+      <div class="policy-icon" style="background:#fdf4ff">🔍</div>
+      <div>
+        <div class="policy-title">全流程公开透明</div>
+        <div class="policy-desc">招生人数、考核方式均报省教育厅审核，全程监督</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:#1e293b">🎯 降分录取门槛（仍保留）</div>
+    <div class="threshold-grid">
+      <div class="threshold-item">
+        <div class="t-type">学科 / 科技类</div>
+        <div class="t-score">560<span style="font-size:13px;font-weight:400">分</span></div>
+        <div class="t-pct">总分80%</div>
+      </div>
+      <div class="threshold-item">
+        <div class="t-type">艺术类</div>
+        <div class="t-score">490<span style="font-size:13px;font-weight:400">分</span></div>
+        <div class="t-pct">总分70%</div>
+      </div>
+      <div class="threshold-item">
+        <div class="t-type">体育类</div>
+        <div class="t-score">455<span style="font-size:13px;font-weight:400">分</span></div>
+        <div class="t-pct">总分65%</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:10px;background:#fffbeb;border-radius:8px;font-size:12px;color:#92400e;line-height:1.7">
+      💡 <b>给家长的建议：</b>切勿轻信任何"内部操作""保位"承诺；文化课绝不能松懈，特长 + 分数两条腿缺一不可；一切以南京市教育局官方通知为准。
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    数据来源：NeoData金融数据 / 南京市教育局 / 公开资讯整合<br/>
+    仅供参考，不构成投资建议及升学决策依据 · 2026.04.18
+  </div>
+
+</div>
+
+<!-- FAB 回顶 -->
+<a class="fab" href="#" title="回到顶部">↑</a>
+
+</body>
+</html>
